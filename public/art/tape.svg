@@ -1,0 +1,24 @@
+<svg width="140" height="52" viewBox="0 0 140 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g filter="url(#shadow)">
+    <path d="M8 10L132 6L136 42L12 46L8 10Z" fill="#F1EEE3" fill-opacity="0.82"/>
+    <path d="M8 10L132 6L136 42L12 46L8 10Z" fill="url(#texture)" fill-opacity="0.25"/>
+    <path d="M10 12L130 8L134 40L14 44L10 12Z" stroke="#E0D8C8" stroke-width="2" stroke-opacity="0.9"/>
+  </g>
+  <defs>
+    <filter id="shadow" x="0" y="0" width="140" height="52" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="3"/>
+      <feGaussianBlur stdDeviation="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.44 0 0 0 0 0.37 0 0 0 0 0.29 0 0 0 0.2 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    </filter>
+    <pattern id="texture" width="140" height="52" patternUnits="userSpaceOnUse">
+      <rect width="140" height="52" filter="url(#noise)"/>
+    </pattern>
+  </defs>
+</svg>

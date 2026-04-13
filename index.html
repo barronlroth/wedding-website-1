@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Barron & Nina | Oct 3, 2026</title>
     <meta name="description" content="We're getting married! October 3, 2026 — Miami, FL" />
-
-    <!-- Open Graph -->
     <meta property="og:title" content="Barron & Nina — October 3, 2026" />
     <meta property="og:description" content="We're getting married! Join us in Miami." />
     <meta property="og:image" content="https://barronandnina.com/images/og-hero.jpg" />
@@ -14,103 +12,172 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:url" content="https://barronandnina.com" />
     <meta property="og:type" content="website" />
-
-    <!-- Twitter / iMessage -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Barron & Nina — October 3, 2026" />
     <meta name="twitter:description" content="We're getting married! Join us in Miami." />
     <meta name="twitter:image" content="https://barronandnina.com/images/og-hero.jpg" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              serif: ['"Cormorant Garamond"', 'serif'],
-              sans: ['"Helvetica W01 Light"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
-            },
-            colors: {
-              stone: {
-                50: '#f8f4ef',
-                100: '#f1ebe4',
-                200: '#e4d9cf',
-                300: '#d1c0b2',
-                400: '#b39b8a',
-                500: '#8e7768',
-                600: '#6f5c50',
-                700: '#55463d',
-                800: '#342b26',
-                900: '#1f1916',
-              },
-              sage: {
-                50: '#f7f5ef',
-                100: '#eeeadf',
-                200: '#dcd3bd',
-                300: '#c4b08d',
-                400: '#aa8d61',
-                500: '#8f6f49',
-                600: '#73583b',
-                700: '#5d4832',
-                800: '#4a3a2b',
-                900: '#3e3125',
-              },
-              terra: {
-                300: '#fdba74',
-                400: '#fb923c',
-                500: '#f97316',
-              }
-            }
-          }
-        }
-      }
-    </script>
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        background:
-          radial-gradient(circle at top, rgba(255,255,255,0.55), transparent 32%),
-          #f8f4ef;
-      }
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.06;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
-      }
-      .text-balance {
-        text-wrap: balance;
-      }
-      .hero-vignette {
-        background: linear-gradient(to bottom, rgba(18, 14, 12, 0.28), rgba(18, 14, 12, 0.4));
-      }
-      .editorial-card {
-        background: rgba(255,255,255,0.62);
-        backdrop-filter: blur(18px);
-        border: 1px solid rgba(255,255,255,0.35);
-        box-shadow: 0 30px 80px rgba(56, 41, 30, 0.12);
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "@google/genai": "https://esm.sh/@google/genai@^1.39.0",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
-    "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4"
-  }
-}
-</script>
-</head>
-  <body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-sage-200 selection:text-sage-900">
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=League+Gothic&family=Special+Elite&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="site-shell">
+      <section class="panel hero-panel" aria-label="Intro panel">
+        <div class="hero-panel__backdrop" aria-hidden="true"></div>
+        <div class="hero-panel__wash" aria-hidden="true"></div>
+        <div class="hero-panel__vine" aria-hidden="true"></div>
+        <div class="hero-panel__center">
+          <figure class="instant-photo instant-photo--hero">
+            <div class="instant-photo__image-wrap">
+              <img src="./public/images/og-hero.jpg" alt="Barron and Nina together on the coast." />
+            </div>
+            <figcaption class="instant-photo__caption">Barron + Nina</figcaption>
+          </figure>
+          <p class="hero-panel__note">first frame for the new site</p>
+        </div>
+        <a class="scroll-cue" href="#about">
+          <span>Scroll</span>
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+        </a>
+      </section>
+
+      <section class="panel about-panel" id="about" aria-labelledby="about-title">
+        <div class="about-panel__copy">
+          <p class="about-panel__script">Our story</p>
+          <h1 class="about-panel__title" id="about-title">ABOUT US</h1>
+          <div class="about-panel__body">
+            <p>
+              We first met in college, drifted apart after graduation, then found each other again
+              a few years later at a mutual friend's birthday.
+            </p>
+            <p>
+              One week after that first date, it was obvious we were building something lasting.
+              This is just the opening spread. We'll layer in the real details next.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-panel__art" aria-hidden="true">
+          <div class="map-sheet"></div>
+          <div class="sky-sheet"></div>
+
+          <figure class="instant-photo instant-photo--table">
+            <div class="instant-photo__image-wrap">
+              <img src="./public/images/hero.jpg" alt="" />
+            </div>
+            <figcaption class="instant-photo__caption">late afternoons</figcaption>
+          </figure>
+
+          <figure class="portrait-card">
+            <img src="./public/images/og-hero.jpg" alt="" />
+          </figure>
+
+          <img class="hearts-doodle" src="./public/art/hearts.svg" alt="" />
+          <img class="flower-illustration" src="./public/art/flower.svg" alt="" />
+          <div class="fruit fruit--left"></div>
+          <div class="fruit fruit--right"></div>
+        </div>
+      </section>
+
+      <section class="panel wedding-panel" id="wedding" aria-labelledby="wedding-title">
+        <h2 class="wedding-panel__title" id="wedding-title">ABOUT THE WEDDING</h2>
+
+        <div class="wedding-panel__grid">
+          <article class="wedding-card wedding-card--venue">
+            <div class="wedding-card__media">
+              <div class="wedding-card__paper wedding-card__paper--terracotta" aria-hidden="true"></div>
+              <img class="wedding-card__tape wedding-card__tape--top" src="./public/art/tape.svg" alt="" />
+              <img
+                class="wedding-card__image wedding-card__image--venue"
+                src="./public/images/villa-woodbine.jpg"
+                alt="Outdoor reception setup beneath trees."
+              />
+              <img class="wedding-card__flower-mark" src="./public/art/flower.svg" alt="" />
+            </div>
+            <h3 class="wedding-card__title">WEDDING VENUE</h3>
+            <p class="wedding-card__body">
+              Ceremony and reception details will land here once the timeline is locked. For now,
+              this card holds the venue story and arrival info.
+            </p>
+          </article>
+
+          <article class="wedding-card wedding-card--stay">
+            <div class="wedding-card__media">
+              <img class="wedding-card__tape wedding-card__tape--left" src="./public/art/tape.svg" alt="" />
+              <img
+                class="wedding-card__image wedding-card__image--stay"
+                src="./public/images/hero.jpg"
+                alt="Barron and Nina together."
+              />
+            </div>
+            <h3 class="wedding-card__title">ACCOMMODATIONS</h3>
+            <p class="wedding-card__body">
+              Hotel blocks, nearby stays, and the best place to post up for the weekend will live
+              here. We’re keeping the structure in place and filling specifics next.
+            </p>
+          </article>
+
+          <article class="wedding-card wedding-card--activities">
+            <div class="wedding-card__media">
+              <img
+                class="wedding-card__image wedding-card__image--activities"
+                src="./public/images/og-hero.jpg"
+                alt="Barron and Nina together by the water."
+              />
+              <div class="wedding-card__ticket" aria-hidden="true"></div>
+              <img class="wedding-card__tape wedding-card__tape--bottom" src="./public/art/tape.svg" alt="" />
+            </div>
+            <h3 class="wedding-card__title">ACTIVITIES</h3>
+            <p class="wedding-card__body">
+              Rehearsal dinner, post-wedding brunch, and any extra weekend plans can slot into this
+              spread without changing the visual system.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel schedule-panel" id="schedule" aria-labelledby="schedule-title">
+        <div class="schedule-panel__intro">
+          <h2 class="schedule-panel__title" id="schedule-title">WEDDING SCHEDULE</h2>
+
+          <div class="schedule-collage" aria-hidden="true">
+            <div class="schedule-collage__map"></div>
+            <img class="schedule-collage__flower" src="./public/art/pressed-daisy.svg" alt="" />
+            <img class="schedule-collage__gold" src="./public/art/torn-gold.svg" alt="" />
+            <img class="schedule-collage__tape" src="./public/art/tape.svg" alt="" />
+          </div>
+        </div>
+
+        <div class="schedule-list">
+          <article class="schedule-item">
+            <p class="schedule-item__meta">Friday Evening · Details To Come</p>
+            <h3 class="schedule-item__title">REHEARSAL DINNER</h3>
+            <p class="schedule-item__body">A relaxed welcome gathering with family and friends before the main celebration.</p>
+          </article>
+
+          <article class="schedule-item">
+            <p class="schedule-item__meta">Saturday Afternoon · Ceremony Lawn</p>
+            <h3 class="schedule-item__title">WEDDING CEREMONY</h3>
+            <p class="schedule-item__body">The vows, the formal moment, and the reason everyone made the trip.</p>
+          </article>
+
+          <article class="schedule-item">
+            <p class="schedule-item__meta">Saturday Golden Hour · Garden Terrace</p>
+            <h3 class="schedule-item__title">COCKTAIL HOUR</h3>
+            <p class="schedule-item__body">Drinks, a little wandering, and time to settle in before dinner begins.</p>
+          </article>
+
+          <article class="schedule-item">
+            <p class="schedule-item__meta">Saturday Night · Reception Hall</p>
+            <h3 class="schedule-item__title">WEDDING RECEPTION</h3>
+            <p class="schedule-item__body">Dinner, toasts, a full dance floor, and the late-night stretch of the party.</p>
+          </article>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

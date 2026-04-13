@@ -1,0 +1,37 @@
+<svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g filter="url(#shadow)">
+    <path d="M170 34C193 63 204 92 202 122C172 125 145 112 126 90C132 65 147 45 170 34Z" fill="#F8F3E6"/>
+    <path d="M222 60C223 95 214 123 196 145C168 132 148 113 142 85C160 64 188 54 222 60Z" fill="#FCFAF1"/>
+    <path d="M264 106C247 138 225 160 198 170C185 142 185 113 198 86C226 84 249 91 264 106Z" fill="#FAF7EE"/>
+    <path d="M276 164C244 180 214 184 188 176C195 146 211 121 239 106C264 118 277 138 276 164Z" fill="#F8F4E8"/>
+    <path d="M250 226C216 220 190 206 176 184C199 161 227 151 257 152C266 180 264 205 250 226Z" fill="#FCF9F0"/>
+    <path d="M194 270C169 246 154 220 154 193C186 193 214 204 234 228C225 252 212 268 194 270Z" fill="#F9F4E5"/>
+    <path d="M126 272C111 244 106 214 114 188C144 195 169 212 184 238C171 260 153 272 126 272Z" fill="#F7F1E3"/>
+    <path d="M70 234C74 202 86 176 108 160C130 182 141 208 138 238C114 250 92 250 70 234Z" fill="#FAF6EB"/>
+    <path d="M48 170C66 144 90 125 119 117C131 146 130 174 118 200C87 199 64 189 48 170Z" fill="#F7F1E3"/>
+    <path d="M56 102C82 84 109 75 136 78C138 110 130 136 108 154C78 147 61 132 56 102Z" fill="#FCFAF1"/>
+    <path d="M106 50C135 45 159 49 180 62C167 92 149 111 122 118C104 101 97 79 106 50Z" fill="#F8F3E6"/>
+    <circle cx="163" cy="157" r="44" fill="#5E431A"/>
+    <circle cx="163" cy="157" r="28" fill="#31210B"/>
+    <g fill="#8A6C1E" opacity="0.9">
+      <circle cx="150" cy="144" r="5"/>
+      <circle cx="168" cy="139" r="5"/>
+      <circle cx="180" cy="152" r="4.5"/>
+      <circle cx="157" cy="159" r="5"/>
+      <circle cx="172" cy="167" r="4.5"/>
+      <circle cx="148" cy="170" r="4"/>
+    </g>
+    <path d="M163 189C154 216 152 242 156 266C160 292 160 305 156 316" stroke="#577044" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <defs>
+    <filter id="shadow" x="20" y="26" width="268" height="298" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="5"/>
+      <feGaussianBlur stdDeviation="6"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.38 0 0 0 0 0.31 0 0 0 0 0.17 0 0 0 0.15 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+    </filter>
+  </defs>
+</svg>

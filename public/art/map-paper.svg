@@ -1,0 +1,34 @@
+<svg width="960" height="1280" viewBox="0 0 960 1280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1280" fill="#D9CAB0"/>
+  <rect width="960" height="1280" fill="url(#grain)" opacity="0.25"/>
+  <g stroke="#9F8A6B" stroke-opacity="0.75" stroke-width="4" stroke-linecap="round">
+    <path d="M38 116C140 84 252 106 312 176C372 246 452 278 560 262C668 246 760 154 924 176"/>
+    <path d="M30 232C166 192 264 224 358 324C428 398 512 424 608 412C704 400 816 328 926 352"/>
+    <path d="M46 398C166 356 274 384 362 468C450 552 544 580 668 562C770 548 846 504 924 432"/>
+    <path d="M24 552C136 506 264 534 350 612C458 710 552 744 674 726C792 708 844 650 932 614"/>
+    <path d="M46 714C164 656 286 678 378 764C466 848 590 882 706 866C816 850 870 820 924 772"/>
+    <path d="M34 880C154 818 292 836 384 930C468 1012 576 1042 700 1028C806 1018 862 972 930 932"/>
+    <path d="M60 1050C156 1012 260 1020 346 1094C436 1172 560 1194 658 1184C756 1174 858 1118 932 1062"/>
+  </g>
+  <g stroke="#B7A486" stroke-opacity="0.6" stroke-width="2">
+    <path d="M126 38C208 114 220 206 172 314C136 394 144 468 198 558C240 628 248 704 224 786C198 876 218 964 286 1060"/>
+    <path d="M326 18C398 102 408 188 364 286C336 352 340 450 384 532C430 620 440 714 410 814C386 896 400 986 462 1084"/>
+    <path d="M534 34C602 124 610 212 570 304C534 392 540 474 584 570C624 658 630 738 604 822C582 900 594 992 650 1082"/>
+    <path d="M750 46C816 128 826 216 790 308C752 402 760 494 808 588C842 656 848 736 830 812C812 890 826 978 878 1088"/>
+  </g>
+  <g fill="#8E765A" opacity="0.32">
+    <circle cx="168" cy="204" r="28"/>
+    <circle cx="398" cy="522" r="22"/>
+    <circle cx="706" cy="854" r="34"/>
+    <circle cx="822" cy="322" r="20"/>
+    <circle cx="276" cy="938" r="26"/>
+  </g>
+  <defs>
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" stitchTiles="stitch"/>
+    </filter>
+    <pattern id="grain" width="160" height="160" patternUnits="userSpaceOnUse">
+      <rect width="160" height="160" filter="url(#noiseFilter)" opacity="0.35"/>
+    </pattern>
+  </defs>
+</svg>

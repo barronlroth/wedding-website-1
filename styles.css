@@ -1,0 +1,961 @@
+@font-face {
+  font-family: "Lumios Typewriter New";
+  src: local("Lumios Typewriter New"), local("LumiosTypewriterNew");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mistrully";
+  src: local("Mistrully");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --sand: #efe1cb;
+  --sand-deep: #d7bea0;
+  --paper: #fffdf7;
+  --paper-shadow: rgba(72, 42, 23, 0.28);
+  --ink: #81594d;
+  --ink-deep: #4f3027;
+  --rust: #d34c21;
+  --rust-muted: #b96e5b;
+  --blue: #6d87ba;
+  --olive: #45512a;
+  --shadow-lg: 0 30px 80px rgba(69, 43, 26, 0.3);
+  --shadow-md: 0 18px 45px rgba(69, 43, 26, 0.18);
+  --font-display: "League Gothic", Impact, sans-serif;
+  --font-script: "Mistrully", "Corinthia", "Snell Roundhand", cursive;
+  --font-typewriter: "Lumios Typewriter New", "Special Elite", "Courier New", monospace;
+  --font-ui: "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--sand);
+  color: var(--ink-deep);
+  font-family: var(--font-typewriter);
+  line-height: 1.5;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.site-shell {
+  scroll-snap-type: y proximity;
+}
+
+.panel {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip;
+  scroll-snap-align: start;
+}
+
+.hero-panel {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 75% 20%, rgba(255, 244, 215, 0.45), transparent 20%),
+    linear-gradient(180deg, rgba(31, 23, 19, 0.05), rgba(31, 23, 19, 0.34));
+}
+
+.hero-panel__backdrop,
+.hero-panel__wash,
+.hero-panel__vine {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-panel__backdrop {
+  inset: -5%;
+  background:
+    linear-gradient(180deg, rgba(18, 12, 10, 0.1), rgba(18, 12, 10, 0.35)),
+    url("./public/images/villa-woodbine.jpg") center center / cover no-repeat;
+  filter: blur(10px) sepia(0.24) saturate(0.72);
+  transform: scale(1.12);
+}
+
+.hero-panel__wash {
+  background:
+    radial-gradient(circle at 72% 24%, rgba(240, 223, 188, 0.42), transparent 16%),
+    radial-gradient(circle at 22% 38%, rgba(248, 238, 215, 0.65), transparent 22%),
+    linear-gradient(180deg, rgba(27, 19, 15, 0.08), rgba(27, 19, 15, 0.22));
+}
+
+.hero-panel__vine {
+  background: url("./public/art/vine.svg") left top / min(28vw, 360px) auto no-repeat;
+  opacity: 0.82;
+  transform: translate(-2vw, -2vw);
+  filter: blur(1px);
+}
+
+.hero-panel__center {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+  padding: 8vh 1.5rem 12vh;
+}
+
+.hero-panel__note {
+  margin: 0;
+  padding-left: 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(255, 246, 234, 0.84);
+}
+
+.instant-photo {
+  position: relative;
+  background: linear-gradient(180deg, #fffefb 0%, #f8f5ed 100%);
+  border: 1px solid rgba(100, 75, 59, 0.12);
+  box-shadow: var(--shadow-lg);
+}
+
+.instant-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  pointer-events: none;
+}
+
+.instant-photo--hero {
+  width: min(44vw, 700px);
+  min-width: min(82vw, 360px);
+  padding: clamp(1rem, 2vw, 1.35rem);
+  padding-bottom: clamp(1.55rem, 3vw, 2.55rem);
+  transform: translateY(2vh);
+  animation: float-card 8s ease-in-out infinite;
+}
+
+.instant-photo--hero .instant-photo__image-wrap {
+  aspect-ratio: 1.28 / 0.92;
+}
+
+.instant-photo__image-wrap {
+  overflow: hidden;
+  background: #d6c6b0;
+}
+
+.instant-photo__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.84) sepia(0.1) contrast(0.94);
+}
+
+.instant-photo__caption {
+  margin: 0.95rem 0 0;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1;
+  color: #bb8f72;
+  letter-spacing: 0.08em;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+  text-decoration: none;
+  color: rgba(255, 241, 223, 0.86);
+}
+
+.scroll-cue span:first-child {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  letter-spacing: 0.12em;
+}
+
+.scroll-cue__line {
+  display: block;
+  width: 1px;
+  height: 54px;
+  background: linear-gradient(180deg, rgba(255, 241, 223, 0.1), rgba(255, 241, 223, 0.95));
+  animation: pulse-line 1.8s ease-in-out infinite;
+}
+
+.about-panel {
+  display: grid;
+  grid-template-columns: minmax(280px, 34rem) minmax(360px, 1fr);
+  gap: clamp(2rem, 4vw, 5.5rem);
+  align-items: center;
+  padding: clamp(2rem, 4vw, 4rem);
+  background:
+    radial-gradient(circle at left top, rgba(255, 255, 255, 0.46), transparent 30%),
+    linear-gradient(180deg, #efe1cb 0%, #ead8bc 100%);
+}
+
+.about-panel__copy {
+  position: relative;
+  z-index: 3;
+  max-width: 32rem;
+}
+
+.about-panel__script {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-script);
+  font-size: clamp(2.15rem, 4vw, 3.2rem);
+  color: var(--rust-muted);
+}
+
+.about-panel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 15vw, 10rem);
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+  color: var(--rust);
+}
+
+.about-panel__body {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.7rem;
+  max-width: 29rem;
+}
+
+.about-panel__body p {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw, 1.32rem);
+  line-height: 1.62;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.about-panel__art {
+  position: relative;
+  min-height: clamp(430px, 72vh, 760px);
+}
+
+.map-sheet,
+.sky-sheet,
+.portrait-card,
+.fruit {
+  box-shadow: var(--shadow-md);
+}
+
+.map-sheet {
+  position: absolute;
+  top: 2%;
+  left: 22%;
+  width: 54%;
+  height: 86%;
+  background: url("./public/art/map-paper.svg") center center / cover no-repeat;
+  opacity: 0.82;
+}
+
+.sky-sheet {
+  position: absolute;
+  top: 10%;
+  right: 2%;
+  width: 42%;
+  height: 58%;
+  background:
+    linear-gradient(180deg, rgba(109, 135, 186, 0.94), rgba(109, 135, 186, 0.74)),
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.42), transparent 18%);
+}
+
+.sky-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(24deg, transparent 38%, rgba(255, 255, 255, 0.35) 44%, transparent 48%),
+    linear-gradient(174deg, transparent 70%, rgba(255, 255, 255, 0.25) 76%, transparent 80%);
+}
+
+.instant-photo--table {
+  position: absolute;
+  top: 22%;
+  left: 10%;
+  z-index: 5;
+  width: 48%;
+  padding: 1rem;
+  padding-bottom: 1.45rem;
+  transform: rotate(1.8deg);
+}
+
+.instant-photo--table .instant-photo__image-wrap {
+  aspect-ratio: 1.22 / 0.82;
+}
+
+.instant-photo--table .instant-photo__caption {
+  margin-top: 0.7rem;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+}
+
+.instant-photo--table img {
+  object-position: center 30%;
+}
+
+.portrait-card {
+  position: absolute;
+  top: 12%;
+  right: 0;
+  z-index: 4;
+  width: 42%;
+  height: 67%;
+  overflow: hidden;
+  background: #d8d2ca;
+}
+
+.portrait-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: saturate(0.88) sepia(0.08);
+}
+
+.hearts-doodle {
+  position: absolute;
+  left: 0;
+  bottom: 7%;
+  z-index: 6;
+  width: 26%;
+  opacity: 0.88;
+}
+
+.flower-illustration {
+  position: absolute;
+  left: 43%;
+  bottom: 2%;
+  z-index: 7;
+  width: 24%;
+  filter: drop-shadow(0 18px 20px rgba(103, 73, 28, 0.16));
+}
+
+.fruit {
+  position: absolute;
+  bottom: 1%;
+  z-index: 7;
+  width: clamp(56px, 8vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.fruit--left {
+  right: 18%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 234, 168, 0.95), transparent 18%),
+    radial-gradient(circle at 42% 38%, #f09b57 0%, #d0652e 48%, #8d3216 100%);
+}
+
+.fruit--right {
+  right: 5%;
+  width: clamp(60px, 8.6vw, 98px);
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 219, 146, 0.95), transparent 17%),
+    radial-gradient(circle at 42% 42%, #f7b862 0%, #dd7d41 52%, #983417 100%);
+}
+
+.fruit::before {
+  content: "";
+  position: absolute;
+  top: -6%;
+  left: 46%;
+  width: 16%;
+  height: 18%;
+  border-radius: 999px;
+  background: #6b4c31;
+  transform: translateX(-50%);
+}
+
+.fruit::after {
+  content: "";
+  position: absolute;
+  top: -7%;
+  left: 52%;
+  width: 32%;
+  height: 20%;
+  border-radius: 100% 0 100% 0;
+  background: #62804b;
+  transform: rotate(28deg);
+  transform-origin: left bottom;
+}
+
+.wedding-panel {
+  display: grid;
+  align-content: start;
+  gap: clamp(2.75rem, 4vw, 4rem);
+  padding: clamp(3rem, 5vw, 5.25rem) clamp(1.4rem, 4vw, 4rem) clamp(4rem, 6vw, 6rem);
+  background:
+    radial-gradient(circle at 50% 0, rgba(255, 255, 255, 0.4), transparent 30%),
+    linear-gradient(180deg, #efe0c6 0%, #eedec2 100%);
+}
+
+.wedding-panel__title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 10vw, 8.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: var(--rust);
+}
+
+.wedding-panel__grid {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3vw, 3.75rem);
+  align-items: start;
+}
+
+.wedding-card {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.wedding-card__media {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1 / 1.02;
+}
+
+.wedding-card__image {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+}
+
+.wedding-card__image--venue {
+  object-position: center center;
+}
+
+.wedding-card__image--stay {
+  object-position: center 34%;
+}
+
+.wedding-card__image--activities {
+  object-position: center center;
+}
+
+.wedding-card__paper {
+  position: absolute;
+  z-index: 1;
+  top: -7%;
+  left: -10%;
+  width: 46%;
+  height: 22%;
+  background: #b25b3d;
+  clip-path: polygon(2% 10%, 96% 0, 100% 82%, 10% 100%, 0 48%);
+  box-shadow: 0 14px 30px rgba(111, 59, 36, 0.22);
+}
+
+.wedding-card__tape {
+  position: absolute;
+  z-index: 3;
+  opacity: 0.92;
+}
+
+.wedding-card__tape--top {
+  top: -4%;
+  left: 9%;
+  width: 5.4rem;
+  transform: rotate(-1deg);
+}
+
+.wedding-card__tape--left {
+  top: 26%;
+  left: -7%;
+  width: 5.6rem;
+  transform: rotate(90deg);
+}
+
+.wedding-card__tape--bottom {
+  right: 8%;
+  bottom: -5%;
+  width: 5.6rem;
+  transform: rotate(-1deg);
+}
+
+.wedding-card__flower-mark {
+  position: absolute;
+  left: -13%;
+  top: 14%;
+  z-index: 4;
+  width: 4.4rem;
+  transform: rotate(-10deg);
+  filter: saturate(0.86) sepia(0.3) hue-rotate(-28deg);
+}
+
+.wedding-card__ticket {
+  position: absolute;
+  right: -4%;
+  bottom: -6%;
+  z-index: 1;
+  width: 34%;
+  height: 10%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(169, 114, 40, 0.72) 0,
+      rgba(169, 114, 40, 0.72) 2px,
+      rgba(205, 161, 82, 0.92) 2px,
+      rgba(205, 161, 82, 0.92) 10px
+    );
+  box-shadow: 0 12px 24px rgba(107, 76, 43, 0.18);
+}
+
+.wedding-card__title {
+  margin: 0;
+  font-family: var(--font-typewriter);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
+  letter-spacing: 0.06em;
+  color: var(--ink-deep);
+}
+
+.wedding-card__body {
+  margin: 0;
+  max-width: 18rem;
+  font-size: clamp(0.95rem, 1.25vw, 1.16rem);
+  line-height: 1.58;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.schedule-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(360px, 1.1fr);
+  gap: clamp(2.2rem, 5vw, 7rem);
+  align-items: start;
+  padding: clamp(3rem, 5vw, 5.25rem) clamp(1.4rem, 4vw, 4rem) clamp(4rem, 6vw, 6rem);
+  background:
+    radial-gradient(circle at 22% 24%, rgba(255, 255, 255, 0.38), transparent 18%),
+    linear-gradient(180deg, #efe1c7 0%, #eddcbf 100%);
+}
+
+.schedule-panel__intro {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.2rem);
+  align-content: start;
+  padding-top: 0.8rem;
+}
+
+.schedule-panel__title {
+  margin: 0;
+  max-width: 6ch;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 8.8rem);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  color: var(--rust);
+}
+
+.schedule-collage {
+  position: relative;
+  width: min(100%, 26rem);
+  min-height: 21rem;
+}
+
+.schedule-collage__map {
+  position: absolute;
+  left: 0;
+  bottom: 2.6rem;
+  width: 74%;
+  aspect-ratio: 1.08 / 0.82;
+  background:
+    linear-gradient(rgba(176, 154, 85, 0.12), rgba(176, 154, 85, 0.12)),
+    url("./public/art/map-paper.svg") center center / cover no-repeat;
+  filter: sepia(0.32) saturate(0.78);
+  box-shadow: var(--shadow-md);
+}
+
+.schedule-collage__map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 76% 32%, rgba(159, 74, 47, 0.58), transparent 16%),
+    radial-gradient(circle at 68% 38%, rgba(159, 74, 47, 0.38), transparent 28%);
+  mix-blend-mode: multiply;
+}
+
+.schedule-collage__flower {
+  position: absolute;
+  right: 10%;
+  bottom: 6rem;
+  z-index: 3;
+  width: 48%;
+}
+
+.schedule-collage__gold {
+  position: absolute;
+  left: 4%;
+  bottom: 2.2rem;
+  z-index: 2;
+  width: 84%;
+}
+
+.schedule-collage__tape {
+  position: absolute;
+  left: 6%;
+  bottom: 0;
+  z-index: 4;
+  width: 36%;
+  transform: rotate(-2deg);
+  opacity: 0.88;
+}
+
+.schedule-list {
+  display: grid;
+  gap: 0;
+  padding-top: 0.4rem;
+}
+
+.schedule-item {
+  position: relative;
+  padding: 1.05rem 0 1.2rem;
+  border-top: 1px solid rgba(151, 110, 92, 0.36);
+}
+
+.schedule-item:last-child {
+  border-bottom: 1px solid rgba(151, 110, 92, 0.36);
+}
+
+.schedule-item__meta {
+  margin: 0 0 0.8rem;
+  font-size: clamp(0.92rem, 1vw, 1.08rem);
+  line-height: 1.32;
+  color: var(--rust-muted);
+}
+
+.schedule-item__title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-typewriter);
+  font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--ink-deep);
+}
+
+.schedule-item__body {
+  margin: 0;
+  max-width: 32rem;
+  font-size: clamp(1rem, 1.2vw, 1.22rem);
+  line-height: 1.45;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+@keyframes float-card {
+  0%,
+  100% {
+    transform: translateY(2vh) rotate(-0.6deg);
+  }
+
+  50% {
+    transform: translateY(1vh) rotate(0.8deg);
+  }
+}
+
+@keyframes pulse-line {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1.02);
+  }
+}
+
+@media (max-width: 980px) {
+  .about-panel {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 1rem;
+    padding-top: 4.75rem;
+  }
+
+  .about-panel__copy {
+    max-width: none;
+  }
+
+  .about-panel__art {
+    min-height: 560px;
+  }
+
+  .map-sheet {
+    left: 18%;
+    width: 58%;
+  }
+
+  .instant-photo--table {
+    top: 18%;
+    left: 8%;
+    width: 50%;
+  }
+
+  .portrait-card {
+    width: 44%;
+  }
+
+  .wedding-panel {
+    min-height: auto;
+  }
+
+  .wedding-panel__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wedding-card--activities {
+    grid-column: 1 / -1;
+  }
+
+  .wedding-card--activities .wedding-card__body {
+    max-width: 26rem;
+  }
+
+  .schedule-panel {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .schedule-panel__title {
+    max-width: none;
+  }
+
+  .schedule-collage {
+    width: min(100%, 24rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .site-shell {
+    scroll-snap-type: y mandatory;
+  }
+
+  .hero-panel__vine {
+    background-size: 220px auto;
+    opacity: 0.7;
+  }
+
+  .hero-panel__center {
+    padding-inline: 1rem;
+  }
+
+  .instant-photo--hero {
+    width: min(88vw, 470px);
+    min-width: 0;
+  }
+
+  .hero-panel__note {
+    text-align: center;
+    letter-spacing: 0.22em;
+  }
+
+  .scroll-cue {
+    bottom: 1.4rem;
+  }
+
+  .about-panel {
+    min-height: auto;
+    padding: 1.4rem 1rem 2rem;
+  }
+
+  .about-panel__title {
+    font-size: clamp(4.4rem, 25vw, 7rem);
+  }
+
+  .about-panel__body p {
+    font-size: 0.96rem;
+  }
+
+  .about-panel__art {
+    min-height: 470px;
+    margin-top: 1.25rem;
+  }
+
+  .map-sheet {
+    top: 9%;
+    left: 12%;
+    width: 64%;
+    height: 78%;
+  }
+
+  .sky-sheet {
+    top: 11%;
+    right: 0;
+    width: 43%;
+    height: 48%;
+  }
+
+  .instant-photo--table {
+    top: 20%;
+    left: 2%;
+    width: 58%;
+    padding: 0.75rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .portrait-card {
+    top: 17%;
+    width: 43%;
+    height: 56%;
+  }
+
+  .hearts-doodle {
+    left: -4%;
+    width: 33%;
+  }
+
+  .flower-illustration {
+    left: 44%;
+    width: 28%;
+  }
+
+  .fruit--left {
+    right: 17%;
+  }
+
+  .fruit--right {
+    right: 2%;
+  }
+
+  .wedding-panel {
+    padding-inline: 1rem;
+    gap: 2.2rem;
+  }
+
+  .wedding-panel__title {
+    font-size: clamp(3.6rem, 16vw, 5.8rem);
+  }
+
+  .wedding-panel__grid {
+    grid-template-columns: 1fr;
+    gap: 2.6rem;
+  }
+
+  .wedding-card--activities {
+    grid-column: auto;
+  }
+
+  .wedding-card__media {
+    width: min(100%, 20rem);
+  }
+
+  .wedding-card__flower-mark {
+    width: 3.6rem;
+  }
+
+  .wedding-card__body {
+    max-width: 19rem;
+    font-size: 0.94rem;
+  }
+
+  .schedule-panel {
+    min-height: auto;
+    padding-inline: 1rem;
+    gap: 1rem;
+  }
+
+  .schedule-panel__intro {
+    gap: 1.3rem;
+  }
+
+  .schedule-panel__title {
+    max-width: 5ch;
+    font-size: clamp(4.1rem, 18vw, 5.8rem);
+  }
+
+  .schedule-collage {
+    min-height: 16rem;
+  }
+
+  .schedule-collage__map {
+    width: 72%;
+    bottom: 1.8rem;
+  }
+
+  .schedule-collage__flower {
+    right: 4%;
+    bottom: 4.2rem;
+    width: 54%;
+  }
+
+  .schedule-collage__gold {
+    left: 2%;
+    bottom: 1.5rem;
+    width: 86%;
+  }
+
+  .schedule-collage__tape {
+    width: 42%;
+  }
+
+  .schedule-item {
+    padding-block: 0.9rem 1rem;
+  }
+
+  .schedule-item__meta {
+    font-size: 0.86rem;
+  }
+
+  .schedule-item__title {
+    font-size: 1.56rem;
+  }
+
+  .schedule-item__body {
+    font-size: 0.96rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .instant-photo--hero,
+  .scroll-cue__line {
+    animation: none;
+  }
+}
