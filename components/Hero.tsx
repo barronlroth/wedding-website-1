@@ -3,57 +3,33 @@ import { WEDDING_DATE, LOCATION } from '../constants';
 
 const Hero: React.FC = () => {
   return (
-    <section className="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
-      {/* Background Image - Mobile */}
+    <section className="relative min-h-[100dvh] flex items-end justify-center overflow-hidden px-4 pb-10 pt-28 md:px-8 md:pb-14 md:pt-36">
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat md:hidden"
-        style={{
-          backgroundImage: 'url("/images/hero-mobile.jpg")',
-        }}
+        style={{ backgroundImage: 'url("/images/hero-mobile.jpg")' }}
       >
-        <div className="absolute inset-0 bg-black/20" /> {/* Overlay */}
-      </div>
-      
-      {/* Background Image - Desktop */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat bg-fixed hidden md:block"
-        style={{
-          backgroundImage: 'url("/images/hero.jpg")',
-        }}
-      >
-        <div className="absolute inset-0 bg-black/20" /> {/* Overlay */}
+        <div className="absolute inset-0 hero-vignette" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 text-center text-white px-4 animate-fade-in-up">
-{/* HIDDEN: "We are getting married" text
-        <p className="text-sm md:text-base tracking-[0.3em] uppercase mb-4 opacity-90">
-          We are getting married
-        </p>
-*/}
-        <h1 className="font-serif text-5xl md:text-7xl lg:text-9xl mb-6 tracking-tight">
-          Barron <span className="italic font-light text-sage-200 mx-2">&</span> Nina
+      <div 
+        className="absolute inset-0 z-0 hidden bg-cover bg-center bg-no-repeat bg-fixed md:block"
+        style={{ backgroundImage: 'url("/images/hero.jpg")' }}
+      >
+        <div className="absolute inset-0 hero-vignette" />
+      </div>
+
+      <div className="absolute inset-x-0 top-0 z-10 h-40 bg-gradient-to-b from-black/20 to-transparent" />
+
+      <div className="relative z-20 w-full max-w-6xl text-center text-white">
+        <h1 className="text-balance font-serif text-6xl leading-[0.88] tracking-[-0.04em] text-white md:text-8xl lg:text-[8rem]">
+          Barron <span className="mx-1 italic font-normal text-white/80">&</span> Nina
         </h1>
-        <div className="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-6 text-sm md:text-lg tracking-widest font-light">
+        <div className="mx-auto mt-5 h-px w-24 bg-white/40" />
+        <div className="mt-5 flex flex-col items-center justify-center gap-2 text-[11px] uppercase tracking-[0.28em] text-white/80 md:flex-row md:gap-5 md:text-xs">
           <span>{WEDDING_DATE}</span>
-          <span className="hidden md:inline w-1 h-1 bg-white rounded-full opacity-60"></span>
+          <span className="hidden md:inline-block h-1 w-1 rounded-full bg-white/50"></span>
           <span>{LOCATION}</span>
         </div>
-      </div>
-
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <svg 
-          className="w-6 h-6 text-white/70" 
-          fill="none" 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          strokeWidth="2" 
-          viewBox="0 0 24 24" 
-          stroke="currentColor"
-        >
-          <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-        </svg>
       </div>
     </section>
   );

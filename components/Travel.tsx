@@ -30,12 +30,11 @@ const Travel: React.FC = () => {
       {/* Hotels */}
       <div className="text-center mb-12">
         <h3 className="font-serif text-2xl mb-6">Accommodations</h3>
-        <p className="text-stone-500 mb-10 max-w-2xl mx-auto italic">
-          Room block information coming soon.
+        <p className="text-stone-500 mb-10 max-w-2xl mx-auto">
+          We've secured room blocks at a few hotels near the venue in Coconut Grove.
         </p>
         
-        {/* HIDDEN: Hotel cards - will restore once room blocks are confirmed
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
           {HOTELS.map((hotel, index) => (
             <a 
               key={index}
@@ -51,11 +50,10 @@ const Travel: React.FC = () => {
               <p className="text-stone-500 text-sm leading-relaxed mb-6">
                 {hotel.description}
               </p>
-              <span className="text-xs uppercase tracking-widest border-b border-sage-300 pb-1 text-sage-700">Book Now</span>
+              <span className="text-xs uppercase tracking-widest border-b border-sage-300 pb-1 text-sage-700">Booking Link</span>
             </a>
           ))}
         </div>
-        */}
       </div>
     </Section>
   );

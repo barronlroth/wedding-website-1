@@ -11,18 +11,18 @@ interface SectionProps {
 
 const Section: React.FC<SectionProps> = ({ id, title, subtitle, children, className = "", altBg = false }) => {
   return (
-    <section id={id} className={`py-20 md:py-32 ${altBg ? 'bg-stone-100' : 'bg-stone-50'} ${className}`}>
-      <div className="container mx-auto px-6 md:px-12 max-w-6xl">
-        <div className="text-center mb-16">
+    <section id={id} className={`font-sans uppercase py-24 md:py-36 ${altBg ? 'bg-stone-100/75' : 'bg-stone-50/55'} ${className}`}>
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <div className="mb-16 text-center md:mb-20">
           {subtitle && (
-            <span className="text-sage-600 text-xs md:text-sm tracking-[0.2em] uppercase font-semibold block mb-3">
+            <span className="mb-4 block text-[11px] font-medium uppercase tracking-[0.34em] text-sage-600 md:text-xs">
               {subtitle}
             </span>
           )}
-          <h2 className="font-serif text-4xl md:text-5xl text-stone-800">
+          <h2 className="text-balance font-sans text-4xl font-light leading-none tracking-[0.12em] text-stone-800 md:text-5xl lg:text-6xl">
             {title}
           </h2>
-          <div className="w-16 h-0.5 bg-sage-400 mx-auto mt-6"></div>
+          <div className="mx-auto mt-6 h-px w-20 bg-stone-300"></div>
         </div>
         {children}
       </div>

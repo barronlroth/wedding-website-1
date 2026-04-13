@@ -23,39 +23,39 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
               serif: ['"Cormorant Garamond"', 'serif'],
-              sans: ['"Montserrat"', 'sans-serif'],
+              sans: ['"Helvetica W01 Light"', '"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
             },
             colors: {
               stone: {
-                50: '#fafaf9',
-                100: '#f5f5f4',
-                200: '#e7e5e4',
-                300: '#d6d3d1',
-                400: '#a8a29e',
-                500: '#78716c',
-                600: '#57534e',
-                700: '#44403c',
-                800: '#292524',
-                900: '#1c1917',
+                50: '#f8f4ef',
+                100: '#f1ebe4',
+                200: '#e4d9cf',
+                300: '#d1c0b2',
+                400: '#b39b8a',
+                500: '#8e7768',
+                600: '#6f5c50',
+                700: '#55463d',
+                800: '#342b26',
+                900: '#1f1916',
               },
               sage: {
-                50: '#f6fcf8',
-                100: '#eaf8f0',
-                200: '#d1efe0',
-                300: '#a7dec4',
-                400: '#76c4a3',
-                500: '#4fa885',
-                600: '#3a876a',
-                700: '#326c56',
-                800: '#2b5646',
-                900: '#24473b',
+                50: '#f7f5ef',
+                100: '#eeeadf',
+                200: '#dcd3bd',
+                300: '#c4b08d',
+                400: '#aa8d61',
+                500: '#8f6f49',
+                600: '#73583b',
+                700: '#5d4832',
+                800: '#4a3a2b',
+                900: '#3e3125',
               },
               terra: {
                 300: '#fdba74',
@@ -68,18 +68,33 @@
       }
     </script>
     <style>
-      /* Smooth scrolling for anchor links */
       html {
         scroll-behavior: smooth;
       }
-      .fade-enter {
-        opacity: 0;
-        transform: translateY(20px);
+      body {
+        background:
+          radial-gradient(circle at top, rgba(255,255,255,0.55), transparent 32%),
+          #f8f4ef;
       }
-      .fade-enter-active {
-        opacity: 1;
-        transform: translateY(0);
-        transition: opacity 800ms ease-out, transform 800ms ease-out;
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.06;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
+      }
+      .text-balance {
+        text-wrap: balance;
+      }
+      .hero-vignette {
+        background: linear-gradient(to bottom, rgba(18, 14, 12, 0.28), rgba(18, 14, 12, 0.4));
+      }
+      .editorial-card {
+        background: rgba(255,255,255,0.62);
+        backdrop-filter: blur(18px);
+        border: 1px solid rgba(255,255,255,0.35);
+        box-shadow: 0 30px 80px rgba(56, 41, 30, 0.12);
       }
     </style>
   <script type="importmap">
