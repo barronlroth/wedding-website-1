@@ -5,21 +5,19 @@ import HowWeMet from './HowWeMet';
 const OurStory: React.FC = () => {
   return (
     <Section id="story" title="Our Story" subtitle="How we met">
-      <div className="max-w-3xl mx-auto text-center mb-12 space-y-6 text-stone-600 leading-relaxed font-light text-lg">
-        <p>
-          It started on a snowy night in Toronto — a chance meeting that changed everything.
-          Walk through our story in 8-bit and see if you can make it to Nina before the raccoons get you.
+      <div className="mx-auto mb-12 max-w-3xl text-center text-lg leading-8 text-stone-600 md:mb-16">
+        <p className="text-balance">
+          It started on a snowy night in Toronto, then turned into years of flights, cities, dinners, and a kind of love that felt obvious almost immediately.
         </p>
       </div>
 
       <HowWeMet />
 
-      <div className="max-w-2xl mx-auto text-center mt-14 space-y-6 text-stone-600 leading-relaxed font-light text-lg">
-        <p>
-          From that first conversation to countless adventures across cities, we knew
-          this was something special. We can't wait to celebrate the next chapter with you.
+      <div className="editorial-card mx-auto mt-14 max-w-3xl rounded-[2rem] px-8 py-10 text-center md:mt-20 md:px-12">
+        <p className="text-balance text-lg leading-8 text-stone-600 md:text-xl">
+          Walk through our story in 8-bit, then come celebrate the next chapter with us in Miami.
         </p>
-        <div className="pt-4 font-serif text-2xl text-stone-800 italic">
+        <div className="pt-6 font-serif text-3xl italic text-stone-800">
           — B & N
         </div>
       </div>

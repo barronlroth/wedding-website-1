@@ -7,11 +7,11 @@ export const VENUE_ADDRESS = "2167 S Bayshore Dr, Miami, FL 33133";
 export const LOCATION = "Coconut Grove, Miami";
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Our Story", href: "#story" },
-  { label: "The Wedding", href: "#details" },
-  { label: "Travel", href: "#travel" },
-  // HIDDEN: { label: "Registry", href: "#registry" },
-  // HIDDEN: { label: "RSVP", href: "#rsvp" },
+  { label: "OUR STORY", href: "#story" },
+  { label: "TRAVEL", href: "#travel" },
+  { label: "FAQ", href: "#details" },
+  { label: "REGISTRY", href: "#registry" },
+  { label: "RSVP", href: "#rsvp" },
 ];
 
 export const TIMELINE: TimelineEvent[] = [
@@ -43,22 +43,16 @@ export const TIMELINE: TimelineEvent[] = [
 
 export const HOTELS: Hotel[] = [
   {
-    name: "The Ritz-Carlton Coconut Grove",
-    description: "Luxury hotel just minutes from the venue. Use code 'ROTHWED' for our block rate.",
-    link: "https://www.ritzcarlton.com",
-    priceRange: "$$$$"
-  },
-  {
-    name: "Mr. C Miami - Coconut Grove",
-    description: "A modern boutique hotel with stunning bay views and Italian glamour.",
-    link: "https://www.mrchotels.com",
-    priceRange: "$$$"
-  },
-  {
     name: "Mayfair House Hotel & Garden",
     description: "Unique architecture and lush gardens in the heart of the Grove.",
     link: "https://www.mayfairhousemiami.com",
     priceRange: "$$$"
+  },
+  {
+    name: "Courtyard by Marriott Coconut Grove",
+    description: "Comfortable and convenient, just minutes from the venue. Book through our room block for the group rate.",
+    link: "https://app.marriott.com/reslink?id=1773958103620&key=GRP&app=resvlink",
+    priceRange: "$$"
   }
 ];
 

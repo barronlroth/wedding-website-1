@@ -12,23 +12,27 @@ const iconMap: Record<string, React.ReactNode> = {
 
 const Details: React.FC = () => {
   return (
-    <Section id="details" title="The Celebration" subtitle="October 3, 2026" altBg>
+    <Section id="details" title="The Celebration" subtitle="October 3, 2026" className="bg-[#b9745e] relative overflow-hidden before:absolute before:inset-0 before:opacity-[0.12] before:pointer-events-none before:bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.18),transparent_30%),radial-gradient(circle_at_80%_30%,rgba(255,255,255,0.12),transparent_28%),radial-gradient(circle_at_40%_80%,rgba(86,43,30,0.18),transparent_34%)]">
       
       {/* Venue Info */}
       <div className="flex flex-col items-center mb-20 text-center">
-        <MapPin className="w-8 h-8 text-sage-600 mb-4" />
-        <h3 className="font-serif text-3xl text-stone-800 mb-2">{VENUE_NAME}</h3>
-        <p className="text-stone-500 font-light mb-8 max-w-md">{VENUE_ADDRESS}</p>
+        <MapPin className="w-8 h-8 text-white/80 mb-4 relative z-10" />
+        <h3 className="font-serif text-3xl text-white mb-2 relative z-10">{VENUE_NAME}</h3>
+        <p className="text-white/75 font-light mb-8 max-w-md relative z-10">{VENUE_ADDRESS}</p>
         <img 
           src="/images/villa-woodbine.jpg"
           alt="Coconut Grove" 
-          className="w-full max-w-4xl h-80 md:h-96 object-cover rounded-sm shadow-xl mb-8"
+          className="w-full max-w-4xl h-80 md:h-96 object-cover rounded-sm shadow-xl mb-8 relative z-10"
         />
-        <div className="max-w-2xl text-stone-600 leading-relaxed">
+        <div className="max-w-3xl text-white/88 leading-relaxed space-y-6 text-left md:text-center relative z-10">
           <p>
-            Nestled in the heart of Coconut Grove, our venue is a private mansion designed in the 1930s. 
-            With its Spanish-arch styling and lush tropical gardens, it sets the perfect scene for our 
-            "Tropical Black Tie" affair.
+            Nestled in the heart of Coconut Grove, Villa Woodbine offers a timeless escape into historic Miami elegance. This 1930s Mediterranean Renaissance estate, designed by architect Walter De Garmo, is a sanctuary of lush greenery, Spanish archways, and hand-painted Cuban tiles that feel like a private oasis.
+          </p>
+          <p>
+            For our celebration, we are leaning into an <strong>Autumn Garden Party</strong> aesthetic. Imagine the golden glow of the setting sun filtering through the giant oak trees, limestone loggias draped in evening light, and an atmosphere that balances classic sophistication with the natural beauty of the season.
+          </p>
+          <p>
+            We can’t wait to share this enchanting space with you as we celebrate under the stars.
           </p>
         </div>
       </div>
